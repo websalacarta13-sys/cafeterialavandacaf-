@@ -1,0 +1,1583 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavanda Café | El sabor que te acompaña en Quito</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Bebas+Neue&family=Righteous&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green-primary: #1a5c3a;
+            --green-light: #2d8a5a;
+            --green-dark: #0d3d25;
+            --green-accent: #4ade80;
+            --blue-primary: #1e3a8a;
+            --blue-light: #3b82f6;
+            --blue-accent: #60a5fa;
+            --cream: #f5f5dc;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        /* ========== TIGER & COFFEE RAIN ANIMATION ========== */
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .falling-item {
+            position: absolute;
+            top: -120px;
+            opacity: 0.12;
+            animation: fall linear infinite;
+        }
+
+        .falling-item.tiger {
+            filter: brightness(0) saturate(100%);
+        }
+
+        .falling-item.coffee {
+            filter: hue-rotate(200deg) saturate(2);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.12;
+            }
+            90% {
+                opacity: 0.12;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .tiger-bg {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300"><path d="M0,300 L0,250 Q100,200 200,220 T400,180 T600,200 T800,160 T1000,190 T1200,150 L1200,300 Z" fill="%231a5c3a" opacity="0.05"/><path d="M0,300 L0,280 Q150,240 300,260 T600,220 T900,250 T1200,210 L1200,300 Z" fill="%230d3d25" opacity="0.08"/></svg>') no-repeat bottom;
+            background-size: cover;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--green-primary);
+            padding: 12px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .logo {
+            font-family: 'Righteous', cursive;
+            font-size: 32px;
+            font-weight: 400;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--green-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Bebas Neue', sans-serif;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--green-accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--green-accent);
+            color: var(--green-dark) !important;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            margin-top: 64px;
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-dark) 100%);
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="%234ade80" stroke-width="0.5" opacity="0.1"/><circle cx="100" cy="100" r="60" fill="none" stroke="%234ade80" stroke-width="0.5" opacity="0.1"/><circle cx="100" cy="100" r="40" fill="none" stroke="%234ade80" stroke-width="0.5" opacity="0.1"/></svg>');
+            background-size: 200px;
+            opacity: 0.3;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-family: 'Righteous', cursive;
+            font-size: 72px;
+            font-weight: 400;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero-content h1 span {
+            color: var(--green-accent);
+            display: block;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--green-accent);
+            color: var(--green-dark);
+            padding: 16px 36px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 400;
+            font-size: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(74, 222, 128, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 16px 36px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 400;
+            font-size: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 2px solid var(--white);
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--green-primary);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            transform: rotate(3deg);
+            transition: transform 0.5s;
+            object-fit: cover;
+            height: 450px;
+        }
+
+        .hero-image:hover img {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--green-accent);
+            color: var(--green-dark);
+            padding: 16px 24px;
+            border-radius: 16px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 400;
+            font-size: 16px;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* ========== FEATURES BAR ========== */
+        .features-bar {
+            background: var(--green-dark);
+            padding: 40px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .feature-item {
+            text-align: center;
+            color: var(--white);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .feature-item h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* ========== MENU SECTION ========== */
+        .section {
+            padding: 100px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Righteous', cursive;
+            font-size: 56px;
+            font-weight: 400;
+            color: var(--green-primary);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(26, 92, 58, 0.15);
+        }
+
+        .menu-card-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-card:hover .menu-card-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-card-content {
+            padding: 24px;
+        }
+
+        .menu-card-content h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--green-dark);
+            margin-bottom: 8px;
+        }
+
+        .menu-card-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .menu-price {
+            font-family: 'Righteous', cursive;
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--green-primary);
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about-section {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+            padding: 100px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '🐅';
+            position: absolute;
+            font-size: 400px;
+            opacity: 0.03;
+            right: -100px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .about-images img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .about-images img:hover {
+            transform: scale(1.03);
+        }
+
+        .about-images img:first-child {
+            grid-column: span 2;
+            height: 280px;
+        }
+
+        .about-images img:nth-child(2),
+        .about-images img:nth-child(3) {
+            height: 180px;
+        }
+
+        .about-content h2 {
+            font-family: 'Righteous', cursive;
+            font-size: 48px;
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .about-content p {
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Righteous', cursive;
+            font-size: 42px;
+            font-weight: 400;
+            color: var(--green-accent);
+        }
+
+        .stat-label {
+            font-family: 'Bebas Neue', sans-serif;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* ========== GALLERY SECTION ========== */
+        .gallery-section {
+            padding: 100px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 60px;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: span 2;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 20px;
+            color: white;
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 400;
+            font-size: 16px;
+            letter-spacing: 1px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* ========== REVIEWS SECTION ========== */
+        .reviews-section {
+            background: var(--gray);
+            padding: 100px 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            font-size: 60px;
+            color: var(--green-accent);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .review-stars {
+            color: #ffc107;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .review-text {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green-light), var(--green-primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Righteous', cursive;
+            font-weight: 400;
+            font-size: 16px;
+        }
+
+        .review-author-info h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--green-dark);
+        }
+
+        .review-author-info span {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* ========== LOCATION / MAP SECTION ========== */
+        .location-section {
+            padding: 100px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .location-info h2 {
+            font-family: 'Righteous', cursive;
+            font-size: 48px;
+            font-weight: 400;
+            color: var(--green-primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .location-info p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .location-details {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .location-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: var(--gray);
+            border-radius: 12px;
+            transition: background 0.3s;
+        }
+
+        .location-item:hover {
+            background: #e8f5e9;
+        }
+
+        .location-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--green-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .location-item div h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--green-dark);
+        }
+
+        .location-item div p {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            height: 450px;
+            border: 4px solid var(--green-primary);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ========== HOURS SECTION ========== */
+        .hours-section {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-primary));
+            padding: 80px 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hours-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hours-container h2 {
+            font-family: 'Righteous', cursive;
+            font-size: 42px;
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .hour-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 16px;
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .hour-item.today {
+            background: var(--green-accent);
+            color: var(--green-dark);
+            font-weight: 700;
+        }
+
+        .hour-day {
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 400;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .hour-time {
+            font-family: 'Righteous', cursive;
+            font-weight: 400;
+            font-size: 16px;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 60px 24px 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Righteous', cursive;
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 16px;
+            color: var(--green-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-brand p {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--green-accent);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bottom p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 18px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--green-primary);
+            transform: translateY(-3px);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 968px) {
+            .hero-container,
+            .about-container,
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .menu-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .features-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+        }
+
+        /* ========== SCROLL ANIMATIONS ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== SCROLL TO TOP ========== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--green-primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s, background 0.3s;
+            z-index: 999;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            background: var(--green-dark);
+        }
+
+        /* ========== PROMO BANNER ========== */
+        .promo-banner {
+            background: var(--green-accent);
+            color: var(--green-dark);
+            text-align: center;
+            padding: 12px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 400;
+            font-size: 16px;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1001;
+            margin-top: 64px;
+        }
+
+        .promo-banner a {
+            color: var(--green-dark);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tiger & Coffee Rain Animation -->
+    <div class="rain-container" id="rainContainer"></div>
+    <div class="tiger-bg"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🌿</span>
+                Lavanda Café
+            </a>
+            <ul class="nav-links">
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#opiniones">Opiniones</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#horarios">Horarios</a></li>
+                <li><a href="#ubicacion" class="nav-cta">Visítanos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        🐯 ☕ ¡Nueva temporada! Prueba nuestro café especial de la casa con notas de lavanda · Abierto de lunes a domingo
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content fade-in">
+                <h1>El sabor que <span>te acompaña</span></h1>
+                <p>Descubre Lavanda Café en el corazón de Quito. Café de especialidad, postres artesanales y un ambiente acogedor que te hará sentir como en casa. Ubicados en el edificio Acqualina.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn-primary">Ver Menú</a>
+                    <a href="#ubicacion" class="btn-secondary">Cómo Llegar</a>
+                </div>
+            </div>
+            <div class="hero-image fade-in">
+                <img src="https://cdn.corner.inc/4288a3c92c146d5ec44618101f471165c18f61cc.jpeg" alt="Fachada de Lavanda Café en el edificio Acqualina, Quito">
+                <div class="hero-badge">⭐ 4.8 / 5.0 en Google</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <div class="features-bar">
+        <div class="features-container">
+            <div class="feature-item">
+                <div class="feature-icon">☕</div>
+                <h3>Café de Especialidad</h3>
+                <p>Granos seleccionados de Ecuador</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🍰</div>
+                <h3>Postres Artesanales</h3>
+                <p>Hechos todos los días</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🌿</div>
+                <h3>Ambiente Natural</h3>
+                <p>Decoración con plantas vivas</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📍</div>
+                <h3>Ubicación Céntrica</h3>
+                <p>Calle Irlanda, Quito</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section class="section" id="menu">
+        <div class="section-header fade-in">
+            <h2>Nuestro Menú</h2>
+            <p>Desde un espresso perfecto hasta nuestros postres más irresistibles. Todo preparado con amor y los mejores ingredientes.</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card fade-in">
+                <div class="menu-card-image">
+                    <img src="https://cdn.corner.inc/f93de80f11f97ca30181ad2e6e15d835cfd25a32.jpeg" alt="Café especial de lavanda de Lavanda Café Quito">
+                </div>
+                <div class="menu-card-content">
+                    <h3>Café de Lavanda</h3>
+                    <p>Nuestro café signature con un toque sutil de lavanda. Intenso, aromático y único. Servido en taza negra con galleta.</p>
+                    <div class="menu-price">$3.50</div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038024a?w=400&h=300&fit=crop" alt="Croissant de mantequilla recién horneado">
+                </div>
+                <div class="menu-card-content">
+                    <h3>Croissant de Mantequilla</h3>
+                    <p>Horneado fresco cada mañana. Crujiente por fuera, suave por dentro. El acompañamiento perfecto.</p>
+                    <div class="menu-price">$2.80</div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=300&fit=crop" alt="Cheesecake de frutos rojos">
+                </div>
+                <div class="menu-card-content">
+                    <h3>Cheesecake de Frutos Rojos</h3>
+                    <p>Cremoso cheesecake con coulis de frutos rojos frescos y base de galleta artesanal.</p>
+                    <div class="menu-price">$4.50</div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=300&fit=crop" alt="Frappé de café refrescante">
+                </div>
+                <div class="menu-card-content">
+                    <h3>Frappé de Café</h3>
+                    <p>Refrescante frappé con café de especialidad, crema batida y topping de chocolate.</p>
+                    <div class="menu-price">$4.20</div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="menu-card-image">
+                    <img src="https://cdn.corner.inc/99f8b9076deb6e5419d7f5ebae911e29ae7d0e42.jpeg" alt="Brunch completo en Lavanda Café Quito">
+                </div>
+                <div class="menu-card-content">
+                    <h3>Brunch de la Casa</h3>
+                    <p>Omelette con jamón serrano, tostadas artesanales, café latte y croissant. El desayuno perfecto.</p>
+                    <div class="menu-price">$8.90</div>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="menu-card-image">
+                    <img src="https://cdn.corner.inc/b63352f291ed44c82b42f6bc4ef60966c8dbcfba.jpeg" alt="Omelette con tostadas en Lavanda Café">
+                </div>
+                <div class="menu-card-content">
+                    <h3>Omelette Gourmet</h3>
+                    <p>Omelette esponjoso con champiñones, tomate cherry y tostadas de pan artesanal.</p>
+                    <div class="menu-price">$5.90</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="nosotros">
+        <div class="about-container">
+            <div class="about-images fade-in">
+                <img src="https://cdn.corner.inc/7297a4822351fd3d5479673996abcf0fb09d32aa.jpeg" alt="Interior acogedor de Lavanda Café con mesas de madera y plantas">
+                <img src="https://cdn.corner.inc/4288a3c92c146d5ec44618101f471165c18f61cc.jpeg" alt="Fachada de Lavanda Café en el edificio Acqualina">
+                <img src="https://cdn.corner.inc/f93de80f11f97ca30181ad2e6e15d835cfd25a32.jpeg" alt="Café de lavanda, el producto estrella">
+            </div>
+            <div class="about-content fade-in">
+                <h2>Más que una cafetería</h2>
+                <p>Lavanda Café nació con la idea de crear un espacio donde el café de calidad se encuentre con la calidez de un hogar. Ubicados en el edificio Acqualina, en la Calle Irlanda y Av. República de El Salvador, somos parte del vibrante panorama cafetero de Quito.</p>
+                <p>Nuestro café es honesto, nuestro ambiente es relajado y nuestros postres son irresistibles. Ya sea que vengas a trabajar, a leer un libro o a encontrarte con amigos, aquí siempre hay una mesa para ti.</p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Años de experiencia</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Productos en menú</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Clientes felices</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="galeria">
+        <div class="section-header fade-in">
+            <h2>Galería</h2>
+            <p>Un vistazo a lo que te espera en Lavanda Café. Café, brunch y momentos inolvidables.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://cdn.corner.inc/4288a3c92c146d5ec44618101f471165c18f61cc.jpeg" alt="Fachada de Lavanda Café con logo iluminado">
+                <div class="gallery-overlay">Fachada · Edificio Acqualina</div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://cdn.corner.inc/7297a4822351fd3d5479673996abcf0fb09d32aa.jpeg" alt="Interior moderno de Lavanda Café">
+                <div class="gallery-overlay">Interior Acogedor</div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://cdn.corner.inc/99f8b9076deb6e5419d7f5ebae911e29ae7d0e42.jpeg" alt="Brunch completo servido en mesa">
+                <div class="gallery-overlay">Brunch de la Casa</div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://cdn.corner.inc/f93de80f11f97ca30181ad2e6e15d835cfd25a32.jpeg" alt="Café especial con pétalos de lavanda">
+                <div class="gallery-overlay">Café de Lavanda</div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://cdn.corner.inc/b63352f291ed44c82b42f6bc4ef60966c8dbcfba.jpeg" alt="Omelette gourmet con tostadas">
+                <div class="gallery-overlay">Omelette Gourmet</div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop" alt="Espresso con latte art">
+                <div class="gallery-overlay">Café de Especialidad</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section" id="opiniones">
+        <div class="reviews-container">
+            <div class="section-header fade-in">
+                <h2>Opiniones</h2>
+                <p>Lo que dicen nuestros clientes reales.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"El ambiente es bello, con muchas plantas y una decoración muy acogedora. El pan delicioso y el café de primera calidad. ¡Definitivamente mi lugar favorito en Quito!"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">M</div>
+                        <div class="review-author-info">
+                            <h4>María G.</h4>
+                            <span>Cliente habitual · Quito</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Gran cafetería, comida increíble y muy acogedora. Nos encanta el brunch y este lugar es de primera categoría. Hermosas bebidas y el café de especialidad es excelente."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">C</div>
+                        <div class="review-author-info">
+                            <h4>Carlos R.</h4>
+                            <span>Visita frecuente · Pichincha</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">"Descubrí Lavanda Café por TikTok y no me arrepiento. Los postres son espectaculares, el servicio es amable y la ubicación es perfecta. ¡Altamente recomendado!"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">A</div>
+                        <div class="review-author-info">
+                            <h4>Ana L.</h4>
+                            <span>Primera visita · Quito</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section" id="ubicacion">
+        <div class="location-grid">
+            <div class="location-info fade-in">
+                <h2>Encuéntranos</h2>
+                <p>Estamos ubicados en una de las zonas más céntricas y accesibles de la ciudad, dentro del edificio Acqualina. Ven a disfrutar de un café de especialidad en un ambiente único.</p>
+                
+                <div class="location-details">
+                    <div class="location-item">
+                        <div class="location-icon">📍</div>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>Calle Irlanda, y Av. República de El Salvador, 170505 Quito, Ecuador</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <div class="location-icon">📞</div>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+593 2 XXX XXXX</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <div class="location-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>hola@lavandacafe.ec</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <div class="location-icon">🏢</div>
+                        <div>
+                            <h4>Referencia</h4>
+                            <p>Edificio Acqualina, planta baja</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/dir/?api=1&destination=-0.1807,-78.4678" target="_blank" class="btn-primary" style="margin-top: 24px; display: inline-block;">
+                    🗺️ Cómo llegar con Google Maps
+                </a>
+            </div>
+            <div class="map-container fade-in">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.795682654487!2d-78.4900!3d-0.1807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMTAnNTAuNSJTIDc4wrAyOScyNC4wIlc!5e0!3m2!1ses!2sec!4v1699999999999!5m2!1ses!2sec"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hours Section -->
+    <section class="hours-section" id="horarios">
+        <div class="hours-container">
+            <h2>Horario de Atención</h2>
+            <div class="hours-grid">
+                <div class="hour-item today">
+                    <span class="hour-day">Lunes</span>
+                    <span class="hour-time">8:00 AM – 8:00 PM</span>
+                </div>
+                <div class="hour-item">
+                    <span class="hour-day">Martes</span>
+                    <span class="hour-time">8:00 AM – 8:00 PM</span>
+                </div>
+                <div class="hour-item">
+                    <span class="hour-day">Miércoles</span>
+                    <span class="hour-time">8:00 AM – 8:00 PM</span>
+                </div>
+                <div class="hour-item">
+                    <span class="hour-day">Jueves</span>
+                    <span class="hour-time">8:00 AM – 8:00 PM</span>
+                </div>
+                <div class="hour-item">
+                    <span class="hour-day">Viernes</span>
+                    <span class="hour-time">8:00 AM – 9:00 PM</span>
+                </div>
+                <div class="hour-item">
+                    <span class="hour-day">Sábado</span>
+                    <span class="hour-time">9:00 AM – 9:00 PM</span>
+                </div>
+                <div class="hour-item">
+                    <span class="hour-day">Domingo</span>
+                    <span class="hour-time">9:00 AM – 7:00 PM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>🌿 Lavanda Café</h3>
+                <p>El sabor que te acompaña cada día. Café de especialidad, postres artesanales y un ambiente único en el corazón de Quito, Ecuador.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Explorar</h4>
+                <ul>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#opiniones">Opiniones</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Términos de Uso</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="mailto:hola@lavandacafe.ec">hola@lavandacafe.ec</a></li>
+                    <li><a href="tel:+5932XXXXXXX">+593 2 XXX XXXX</a></li>
+                    <li><a href="#">Quito, Ecuador</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Lavanda Café. Todos los derechos reservados. Hecho con 💚 en Quito.</p>
+            <div class="social-links">
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="TikTok">🎵</a>
+                <a href="#" title="WhatsApp">💬</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" id="scrollTop">↑</button>
+
+    <script>
+        // Tiger & Coffee Rain Animation
+        function createRain() {
+            const container = document.getElementById('rainContainer');
+            const tigerEmojis = ['🐅', '🐯', '🐆'];
+            const coffeeEmojis = ['☕', '🫗', '💧'];
+            
+            function createItem() {
+                const isCoffee = Math.random() > 0.5;
+                const item = document.createElement('div');
+                item.className = 'falling-item ' + (isCoffee ? 'coffee' : 'tiger');
+                item.textContent = isCoffee 
+                    ? coffeeEmojis[Math.floor(Math.random() * coffeeEmojis.length)]
+                    : tigerEmojis[Math.floor(Math.random() * tigerEmojis.length)];
+                item.style.left = Math.random() * 100 + '%';
+                item.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                item.style.fontSize = (Math.random() * 30 + 25) + 'px';
+                container.appendChild(item);
+                
+                setTimeout(() => {
+                    item.remove();
+                }, 14000);
+            }
+            
+            // Create initial items
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createItem, Math.random() * 10000);
+            }
+            
+            // Continue creating items
+            setInterval(createItem, 800);
+        }
+
+        // Scroll animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        }
+
+        // Scroll to top button visibility
+        function initScrollTop() {
+            const btn = document.getElementById('scrollTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) {
+                    btn.style.display = 'flex';
+                } else {
+                    btn.style.display = 'none';
+                }
+            });
+            btn.style.display = 'none';
+        }
+
+        // Highlight current day in hours
+        function highlightToday() {
+            const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+            const today = days[new Date().getDay()];
+            document.querySelectorAll('.hour-item').forEach(item => {
+                if (item.querySelector('.hour-day').textContent === today) {
+                    item.classList.add('today');
+                } else {
+                    item.classList.remove('today');
+                }
+            });
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            createRain();
+            initScrollAnimations();
+            initScrollTop();
+            highlightToday();
+        });
+    </script>
+</body>
+</html>'''
+
+# Save the file
+with open('/mnt/agents/output/lavanda_cafe.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("✅ Archivo guardado correctamente en /mnt/agents/output/lavanda_cafe.html")
+print(f"📄 Tamaño: {len(html_content)} caracteres")
